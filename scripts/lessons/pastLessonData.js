@@ -437,7 +437,423 @@ export const pastLessons = {
       },
     ],
   },
+  79: {
+    title: "Lesson 79: Adjectives for Comparisons",
+    category: "Comparisons",
+    content:
+      "Learn adjectives for comparing people, places, food, and activities. Estimated study time: 10–15 minutes.",
+    summary: "Learn common French adjectives used to compare things.",
+    explanations: [
+      {
+        id: "lesson-79-explanation-1",
+        title: "Describe size and qualities",
+        body:
+          "Learn adjective pairs such as grand/grande (big or tall), petit/petite (small or short), cher/chère (expensive), and lent/lente (slow). The adjective form changes to agree with the noun.",
+      },
+    ],
+    words: [
+      { french: "grand / grande", ipa: "/ɡʁɑ̃/ /ɡʁɑ̃d/", english: "big, tall" },
+      { french: "petit / petite", ipa: "/pə.ti/ /pə.tit/", english: "small, short" },
+      { french: "cher / chère", ipa: "/ʃɛʁ/", english: "expensive" },
+      { french: "facile", ipa: "/fa.sil/", english: "easy" },
+      { french: "difficile", ipa: "/di.fi.sil/", english: "difficult" },
+      { french: "rapide", ipa: "/ʁa.pid/", english: "fast" },
+      { french: "lent / lente", ipa: "/lɑ̃/ /lɑ̃t/", english: "slow" },
+      { french: "intéressant / intéressante", ipa: "/ɛ̃.te.ʁe.sɑ̃/ /ɛ̃.te.ʁe.sɑ̃t/", english: "interesting" },
+      { french: "populaire", ipa: "/pɔ.py.lɛʁ/", english: "popular" },
+      { french: "confortable", ipa: "/kɔ̃.fɔʁ.tabl/", english: "comfortable" },
+    ],
+  },
+  80: {
+    title: "Lesson 80: Comparatives",
+    category: "Comparisons",
+    content:
+      "Compare two people, places, or things with plus...que, moins...que, and aussi...que. Estimated study time: 15–20 minutes.",
+    summary: "Use French comparative structures and make adjectives agree.",
+    explanations: [
+      {
+        id: "lesson-80-explanation-1",
+        title: "Three comparative structures",
+        body:
+          "Use plus...que for more...than, moins...que for less...than, and aussi...que for as...as. Examples: Paris est plus grand que Toronto; Le français est moins facile que l'anglais; Mon téléphone est aussi cher que le tien.",
+      },
+      {
+        id: "lesson-80-explanation-2",
+        title: "Make the adjective agree",
+        body:
+          "The adjective agrees with the noun in gender and number: Une voiture plus rapide qu'une autre (a faster car than another) and Des maisons plus grandes (bigger houses).",
+      },
+    ],
+    words: [
+      { french: "plus...que", ipa: "/ply...kə/", english: "more...than" },
+      { french: "moins...que", ipa: "/mwɛ̃...kə/", english: "less...than" },
+      { french: "aussi...que", ipa: "/o.si...kə/", english: "as...as" },
+      { french: "Paris est plus grand que Toronto.", ipa: "/pa.ʁi ɛ ply ɡʁɑ̃ kə tɔ.ʁɔ̃.to/", english: "Paris is bigger than Toronto." },
+      { french: "Le français est moins facile que l'anglais.", ipa: "/lə fʁɑ̃.sɛ ɛ mwɛ̃ fa.sil kə lɑ̃.ɡlɛ/", english: "French is less easy than English." },
+      { french: "Mon téléphone est aussi cher que le tien.", ipa: "/mɔ̃ te.le.fɔn ɛ o.si ʃɛʁ kə lə tjɛ̃/", english: "My phone is as expensive as yours." },
+      { french: "Une voiture plus rapide qu'une autre.", ipa: "/yn vwa.tyʁ ply ʁa.pid kyn otʁ/", english: "A faster car than another." },
+      { french: "Des maisons plus grandes.", ipa: "/de mɛ.zɔ̃ ply ɡʁɑ̃d/", english: "Bigger houses." },
+    ],
+  },
+  81: {
+    title: "Lesson 81: Irregular Comparisons",
+    category: "Comparisons",
+    content:
+      "Learn the irregular comparative forms meilleur, meilleure, mieux, and pire. Estimated study time: 10–15 minutes.",
+    summary: "Use common irregular forms to say better and worse in French.",
+    explanations: [
+      {
+        id: "lesson-81-explanation-1",
+        title: "Use irregular comparative forms",
+        body:
+          "Bon becomes meilleur and bonne becomes meilleure. Bien becomes mieux, while mauvais can become pire. Learn each form in context: Ce restaurant est meilleur que l'autre; Je parle français mieux qu'avant; Cette situation est pire que prévu.",
+      },
+    ],
+    words: [
+      { french: "bon / meilleur", pronunciationText: "bon, meilleur", ipa: "/bɔ̃/ /mɛ.jœʁ/", english: "good / better" },
+      { french: "bonne / meilleure", pronunciationText: "bonne, meilleure", ipa: "/bɔn/ /mɛ.jœʁ/", english: "good / better (feminine)" },
+      { french: "bien / mieux", pronunciationText: "bien, mieux", ipa: "/bjɛ̃/ /mjø/", english: "well / better" },
+      { french: "mauvais / pire", pronunciationText: "mauvais, pire", ipa: "/mo.vɛ/ /piʁ/", english: "bad / worse" },
+      { french: "Ce restaurant est meilleur que l'autre.", ipa: "/sə ʁɛs.to.ʁɑ̃ ɛ mɛ.jœʁ kə lotʁ/", english: "This restaurant is better than the other one." },
+      { french: "Je parle français mieux qu'avant.", ipa: "/ʒə paʁl fʁɑ̃.sɛ mjø ka.vɑ̃/", english: "I speak French better than before." },
+      { french: "Cette situation est pire que prévu.", ipa: "/sɛt si.tɥa.sjɔ̃ ɛ piʁ kə pʁe.vy/", english: "This situation is worse than expected." },
+    ],
+  },
+  82: {
+    title: "Lesson 82: Superlatives",
+    category: "Comparisons",
+    content:
+      "Learn how to say the most and the least with French superlatives. Estimated study time: 10–15 minutes.",
+    summary: "Form superlatives with le, la, or les plus and moins.",
+    explanations: [
+      {
+        id: "lesson-82-explanation-1",
+        title: "Say the most or the least",
+        body:
+          "Use le, la, or les plus to say the most, and le, la, or les moins to say the least. Match the article to the noun: C'est le restaurant le plus populaire; C'est la ville la plus intéressante; C'est le travail le moins difficile.",
+      },
+    ],
+    words: [
+      { french: "le / la / les plus", ipa: "/lə/ /la/ /le ply/", english: "the most" },
+      { french: "le / la / les moins", ipa: "/lə/ /la/ /le mwɛ̃/", english: "the least" },
+      { french: "C'est le restaurant le plus populaire.", ipa: "/sɛ lə ʁɛs.to.ʁɑ̃ lə ply pɔ.py.lɛʁ/", english: "It's the most popular restaurant." },
+      { french: "C'est la ville la plus intéressante.", ipa: "/sɛ la vil la ply ɛ̃.te.ʁe.sɑ̃t/", english: "It's the most interesting city." },
+      { french: "C'est le travail le moins difficile.", ipa: "/sɛ lə tʁa.vaj lə mwɛ̃ di.fi.sil/", english: "It's the least difficult job." },
+    ],
+  },
+  83: {
+    title: "Lesson 83: Expressing Opinions",
+    category: "Comparisons",
+    content:
+      "Share your opinions, preferences, and reactions in natural French. Estimated study time: 10–15 minutes.",
+    summary: "Use common expressions to state opinions and respond to others.",
+    explanations: [
+      {
+        id: "lesson-83-explanation-1",
+        title: "Give your opinion",
+        body:
+          "Start with Je pense que... (I think that...), Je trouve que... (I find that...), or À mon avis... (In my opinion...). Use Je préfère... to say what you prefer.",
+      },
+      {
+        id: "lesson-83-explanation-2",
+        title: "Agree, disagree, or qualify",
+        body:
+          "Say Je suis d'accord to agree, Je ne suis pas d'accord to disagree, Ça dépend when the answer depends on the situation, and C'est vrai to say that's true.",
+      },
+    ],
+    words: [
+      { french: "Je pense que...", ipa: "/ʒə pɑ̃s kə/", english: "I think that..." },
+      { french: "Je trouve que...", ipa: "/ʒə tʁuv kə/", english: "I find that..." },
+      { french: "À mon avis...", ipa: "/a mɔ̃.na.vi/", english: "In my opinion..." },
+      { french: "Je préfère...", ipa: "/ʒə pʁe.fɛʁ/", english: "I prefer..." },
+      { french: "Je suis d'accord.", ipa: "/ʒə sɥi da.kɔʁ/", english: "I agree." },
+      { french: "Je ne suis pas d'accord.", ipa: "/ʒə nə sɥi pa da.kɔʁ/", english: "I disagree." },
+      { french: "Ça dépend.", ipa: "/sa de.pɑ̃/", english: "It depends." },
+      { french: "C'est vrai.", ipa: "/sɛ vʁɛ/", english: "That's true." },
+    ],
+  },
+  84: {
+    title: "Lesson 84: Comparing Cities and Lifestyle",
+    category: "Comparisons",
+    content:
+      "Practise comparing Toronto and Paris, discussing city life, and sharing preferences in a conversation. Estimated study time: 15–20 minutes.",
+    summary: "Use comparisons and opinion expressions in an everyday conversation.",
+    explanations: [
+      {
+        id: "lesson-84-explanation-1",
+        title: "Compare cities and share preferences",
+        body:
+          "Ask Tu préfères Toronto ou Paris ?, compare cities with plus grande and la plus chère, and give your opinion with Je pense que... or À mon avis.... Ça dépend du métier means it depends on the profession.",
+      },
+    ],
+    dialogues: [
+      {
+        id: "lesson-84-dialogue-1",
+        title: "Comparing cities and lifestyle",
+        lines: [
+          { speaker: "A", french: "Tu préfères Toronto ou Paris ?", english: "Do you prefer Toronto or Paris?" },
+          { speaker: "B", french: "Je préfère Toronto parce que j'habite ici. Et toi ?", english: "I prefer Toronto because I live here. And you?" },
+          { speaker: "A", french: "Moi, je préfère Paris. Je trouve cette ville très belle.", english: "I prefer Paris. I think this city is very beautiful." },
+          { speaker: "B", french: "Est-ce que Paris est plus grande que Toronto ?", english: "Is Paris bigger than Toronto?" },
+          { speaker: "A", french: "Non, Toronto est plus grande en superficie.", english: "No, Toronto is larger in area." },
+          { speaker: "B", french: "Et quelle ville est la plus chère ?", english: "And which city is more expensive?" },
+          { speaker: "A", french: "Je pense que les deux villes sont très chères.", english: "I think both cities are very expensive." },
+          { speaker: "B", french: "Est-ce que les transports sont meilleurs à Paris ?", english: "Is public transportation better in Paris?" },
+          { speaker: "A", french: "Oui, le métro est plus pratique qu'à Toronto.", english: "Yes, the metro is more convenient than in Toronto." },
+          { speaker: "B", french: "Et quelle ville est la meilleure pour travailler ?", english: "And which city is better for working?" },
+          { speaker: "A", french: "Ça dépend du métier.", english: "It depends on the profession." },
+          { speaker: "B", french: "À mon avis, Toronto offre plus d'opportunités.", english: "In my opinion, Toronto offers more opportunities." },
+          { speaker: "A", french: "Finalement, les deux villes sont intéressantes !", english: "Ultimately, both cities are interesting!" },
+        ],
+      },
+    ],
+    words: [
+      { french: "Tu préfères Toronto ou Paris ?", ipa: "/ty pʁe.fɛʁ tɔ.ʁɔ̃.to u pa.ʁi/", english: "Do you prefer Toronto or Paris?" },
+      { french: "Je préfère Toronto parce que j'habite ici. Et toi ?", ipa: "/ʒə pʁe.fɛʁ tɔ.ʁɔ̃.to paʁs kə ʒa.bit i.si e twa/", english: "I prefer Toronto because I live here. And you?" },
+      { french: "Moi, je préfère Paris. Je trouve cette ville très belle.", ipa: "/mwa ʒə pʁe.fɛʁ pa.ʁi ʒə tʁuv sɛt vil tʁɛ bɛl/", english: "I prefer Paris. I think this city is very beautiful." },
+      { french: "Est-ce que Paris est plus grande que Toronto ?", ipa: "/ɛs kə pa.ʁi ɛ ply ɡʁɑ̃d kə tɔ.ʁɔ̃.to/", english: "Is Paris bigger than Toronto?" },
+      { french: "Non, Toronto est plus grande en superficie.", ipa: "/nɔ̃ tɔ.ʁɔ̃.to ɛ ply ɡʁɑ̃d ɑ̃ sy.pɛʁ.fi.si/", english: "No, Toronto is larger in area." },
+      { french: "Et quelle ville est la plus chère ?", ipa: "/e kɛl vil ɛ la ply ʃɛʁ/", english: "And which city is more expensive?" },
+      { french: "Je pense que les deux villes sont très chères.", ipa: "/ʒə pɑ̃s kə le dø vil sɔ̃ tʁɛ ʃɛʁ/", english: "I think both cities are very expensive." },
+      { french: "Est-ce que les transports sont meilleurs à Paris ?", ipa: "/ɛs kə le tʁɑ̃.spɔʁ sɔ̃ mɛ.jœʁ a pa.ʁi/", english: "Is public transportation better in Paris?" },
+      { french: "Oui, le métro est plus pratique qu'à Toronto.", ipa: "/wi lə me.tʁo ɛ ply pʁa.tik ka tɔ.ʁɔ̃.to/", english: "Yes, the metro is more convenient than in Toronto." },
+      { french: "Et quelle ville est la meilleure pour travailler ?", ipa: "/e kɛl vil ɛ la mɛ.jœʁ puʁ tʁa.va.je/", english: "And which city is better for working?" },
+      { french: "Ça dépend du métier.", ipa: "/sa de.pɑ̃ dy me.tje/", english: "It depends on the profession." },
+      { french: "À mon avis, Toronto offre plus d'opportunités.", ipa: "/a mɔ̃.na.vi tɔ.ʁɔ̃.to ɔfʁ ply dɔ.pɔʁ.ty.ni.te/", english: "In my opinion, Toronto offers more opportunities." },
+      { french: "Finalement, les deux villes sont intéressantes !", ipa: "/fi.nal.mɑ̃ le dø vil sɔ̃ ɛ̃.te.ʁe.sɑ̃t/", english: "Ultimately, both cities are interesting!" },
+    ],
+    conversationPairs: [
+      { question: "Tu préfères Toronto ou Paris ?", answer: "Je préfère Toronto parce que j'habite ici. Et toi ?" },
+      { question: "Moi, je préfère Paris. Je trouve cette ville très belle.", answer: "Est-ce que Paris est plus grande que Toronto ?" },
+      { question: "Non, Toronto est plus grande en superficie.", answer: "Et quelle ville est la plus chère ?" },
+      { question: "Je pense que les deux villes sont très chères.", answer: "Est-ce que les transports sont meilleurs à Paris ?" },
+      { question: "Oui, le métro est plus pratique qu'à Toronto.", answer: "Et quelle ville est la meilleure pour travailler ?" },
+      { question: "Ça dépend du métier.", answer: "À mon avis, Toronto offre plus d'opportunités." },
+    ],
+  },
+  85: {
+    title: "Lesson 85: Talking About Health and Feeling Sick",
+    category: "Health",
+    content:
+      "Learn to describe how you feel, talk about common illnesses, explain what hurts, and ask for help at a pharmacy. Estimated study time: 20–25 minutes.",
+    summary:
+      "Describe symptoms, talk about pain, and use devoir to express what you need to do.",
+    explanations: [
+      {
+        id: "lesson-85-explanation-1",
+        title: "Say what hurts with avoir mal à",
+        body:
+          "Use avoir + mal + à + a body part to say that something hurts. The contractions are à + le = au, à + les = aux, while à + la stays à la. For example, J'ai mal au dos, J'ai mal à la gorge, and J'ai mal aux dents.",
+      },
+      {
+        id: "lesson-85-explanation-2",
+        title: "Describe how you feel",
+        body:
+          "Use Je suis malade (I'm sick), Je ne me sens pas bien (I don't feel well), J'ai de la fièvre (I have a fever), and Je tousse beaucoup (I cough a lot). To explain what you need, say Je dois me reposer (I need to rest) or Je vais mieux (I'm feeling better).",
+      },
+      {
+        id: "lesson-85-explanation-3",
+        title: "Use devoir for obligations",
+        body:
+          "Conjugate devoir and follow it with an infinitive: je dois, tu dois, il/elle doit, nous devons, vous devez, ils/elles doivent. For example, Tu dois te reposer and Nous devons aller chez le médecin.",
+      },
+      {
+        id: "lesson-85-explanation-4",
+        title: "Ask for help at a pharmacy",
+        body:
+          "Explain your symptoms, say how long you have felt sick, ask about medicine, and follow the instructions on the box. You can finish with Bon rétablissement (Get well soon!).",
+      },
+    ],
+    dialogues: [
+      {
+        id: "lesson-85-dialogue-1",
+        title: "At the pharmacy",
+        lines: [
+          { speaker: "Pharmacist", french: "Bonjour ! Comment puis-je vous aider ?", english: "Hello! How can I help you?" },
+          { speaker: "You", french: "Bonjour. Je ne me sens pas très bien.", english: "Hello. I don't feel very well." },
+          { speaker: "Pharmacist", french: "Qu'est-ce qui ne va pas ?", english: "What's wrong?" },
+          { speaker: "You", french: "J'ai mal à la gorge et j'ai de la toux.", english: "I have a sore throat and a cough." },
+          { speaker: "Pharmacist", french: "Depuis combien de temps ?", english: "For how long?" },
+          { speaker: "You", french: "Depuis deux jours.", english: "For two days." },
+          { speaker: "Pharmacist", french: "Est-ce que vous avez de la fièvre ?", english: "Do you have a fever?" },
+          { speaker: "You", french: "Non, je n'ai pas de fièvre.", english: "No, I don't have a fever." },
+          { speaker: "Pharmacist", french: "Vous avez aussi le nez qui coule ?", english: "Do you also have a runny nose?" },
+          { speaker: "You", french: "Oui, et je suis très fatigué.", english: "Yes, and I'm very tired." },
+          { speaker: "Pharmacist", french: "Je peux vous proposer un médicament pour la gorge.", english: "I can recommend a medicine for your throat." },
+          { speaker: "You", french: "Est-ce que je dois le prendre après les repas ?", english: "Should I take it after meals?" },
+          { speaker: "Pharmacist", french: "Oui, suivez les instructions sur la boîte.", english: "Yes, follow the instructions on the box." },
+          { speaker: "You", french: "D'accord. Est-ce que je peux aussi prendre quelque chose pour la toux ?", english: "Okay. Can I also take something for my cough?" },
+          { speaker: "Pharmacist", french: "Oui, mais demandez conseil si vous prenez déjà d'autres médicaments.", english: "Yes, but ask for advice if you're already taking other medicines." },
+          { speaker: "You", french: "D'accord, merci pour votre conseil.", english: "Okay, thank you for your advice." },
+          { speaker: "Pharmacist", french: "Vous devez aussi boire beaucoup d'eau et vous reposer.", english: "You should also drink plenty of water and rest." },
+          { speaker: "You", french: "Oui, je vais rester à la maison aujourd'hui.", english: "Yes, I'm going to stay home today." },
+          { speaker: "Pharmacist", french: "Très bien. Bon rétablissement !", english: "Very good. Get well soon!" },
+          { speaker: "You", french: "Merci beaucoup. Bonne journée !", english: "Thank you very much. Have a nice day!" },
+        ],
+      },
+    ],
+    words: [
+      { french: "la santé", ipa: "/la sɑ̃.te/", english: "health" },
+      { french: "malade", ipa: "/ma.lad/", english: "sick, ill" },
+      { french: "fatigué / fatiguée", ipa: "/fa.ti.ɡe/", english: "tired" },
+      { french: "le médecin", ipa: "/lə med.sɛ̃/", english: "doctor" },
+      { french: "la pharmacie", ipa: "/la faʁ.ma.si/", english: "pharmacy" },
+      { french: "le médicament", ipa: "/lə me.di.ka.mɑ̃/", english: "medicine" },
+      { french: "la fièvre", ipa: "/la fjɛvʁ/", english: "fever" },
+      { french: "la toux", ipa: "/la tu/", english: "cough" },
+      { french: "le rhume", ipa: "/lə ʁym/", english: "common cold" },
+      { french: "le mal de tête", ipa: "/lə mal də tɛt/", english: "headache" },
+      { french: "le mal de gorge", ipa: "/lə mal də ɡɔʁʒ/", english: "sore throat" },
+      { french: "avoir mal", ipa: "/a.vwaʁ mal/", english: "to have pain" },
+      { french: "se reposer", ipa: "/sə ʁə.po.ze/", english: "to rest" },
+      { french: "J'ai mal à la tête.", ipa: "/ʒe mal a la tɛt/", english: "I have a headache." },
+      { french: "J'ai mal au dos.", ipa: "/ʒe mal o do/", english: "My back hurts." },
+      { french: "J'ai mal à la gorge.", ipa: "/ʒe mal a la ɡɔʁʒ/", english: "I have a sore throat." },
+      { french: "J'ai mal aux dents.", ipa: "/ʒe mal o dɑ̃/", english: "I have a toothache." },
+      { french: "J'ai mal au ventre.", ipa: "/ʒe mal o vɑ̃tʁ/", english: "My stomach hurts." },
+      { french: "Je suis malade.", ipa: "/ʒə sɥi ma.lad/", english: "I'm sick." },
+      { french: "Je suis fatigué.", ipa: "/ʒə sɥi fa.ti.ɡe/", english: "I'm tired." },
+      { french: "Je ne me sens pas bien.", ipa: "/ʒə nə mə sɑ̃ pa bjɛ̃/", english: "I don't feel well." },
+      { french: "J'ai de la fièvre.", ipa: "/ʒe də la fjɛvʁ/", english: "I have a fever." },
+      { french: "Je tousse beaucoup.", ipa: "/ʒə tus bo.ku/", english: "I cough a lot." },
+      { french: "J'ai attrapé un rhume.", ipa: "/ʒe a.tʁa.pe œ̃ ʁym/", english: "I've caught a cold." },
+      { french: "Je dois me reposer.", ipa: "/ʒə dwa mə ʁə.po.ze/", english: "I need to rest." },
+      { french: "Je vais mieux.", ipa: "/ʒə vɛ mjø/", english: "I'm feeling better." },
+      { french: "Je dois dormir.", ipa: "/ʒə dwa dɔʁ.miʁ/", english: "I have to sleep." },
+      { french: "Tu dois te reposer.", ipa: "/ty dwa tə ʁə.po.ze/", english: "You need to rest." },
+      { french: "Il doit prendre un médicament.", ipa: "/il dwa pʁɑ̃dʁ œ̃ me.di.ka.mɑ̃/", english: "He must take medicine." },
+      { french: "Nous devons aller chez le médecin.", ipa: "/nu də.vɔ̃ a.le ʃe lə med.sɛ̃/", english: "We have to go to the doctor." },
+      { french: "Vous devez boire de l'eau.", ipa: "/vu də.ve bwaʁ də lo/", english: "You must drink water." },
+      { french: "Ils doivent rester à la maison.", ipa: "/il dwav ʁɛs.te a la mɛ.zɔ̃/", english: "They must stay home." },
+      { french: "devoir", ipa: "/də.vwaʁ/", english: "must, to have to" },
+      { french: "je dois", ipa: "/ʒə dwa/", english: "I must, I have to" },
+      { french: "tu dois", ipa: "/ty dwa/", english: "you must, you have to (informal)" },
+      { french: "il / elle doit", ipa: "/il dwa/ /ɛl dwa/", english: "he / she must, has to" },
+      { french: "nous devons", ipa: "/nu də.vɔ̃/", english: "we must, we have to" },
+      { french: "vous devez", ipa: "/vu də.ve/", english: "you must, you have to (formal or plural)" },
+      { french: "ils / elles doivent", ipa: "/il dwav/ /ɛl dwav/", english: "they must, they have to" },
+      { french: "Bonjour ! Comment puis-je vous aider ?", ipa: "/bɔ̃.ʒuʁ kɔ.mɑ̃ pɥiʒ vu.z‿e.de/", english: "Hello! How can I help you?" },
+      { french: "Bonjour. Je ne me sens pas très bien.", ipa: "/bɔ̃.ʒuʁ ʒə nə mə sɑ̃ pa tʁɛ bjɛ̃/", english: "Hello. I don't feel very well." },
+      { french: "Qu'est-ce qui ne va pas ?", ipa: "/kɛs ki nə va pa/", english: "What's wrong?" },
+      { french: "J'ai mal à la gorge et j'ai de la toux.", ipa: "/ʒe mal a la ɡɔʁʒ e ʒe də la tu/", english: "I have a sore throat and a cough." },
+      { french: "Depuis combien de temps ?", ipa: "/də.pɥi kɔ̃.bjɛ̃ də tɑ̃/", english: "For how long?" },
+      { french: "Depuis deux jours.", ipa: "/də.pɥi dø ʒuʁ/", english: "For two days." },
+      { french: "Est-ce que vous avez de la fièvre ?", ipa: "/ɛs kə vu.za.ve də la fjɛvʁ/", english: "Do you have a fever?" },
+      { french: "Non, je n'ai pas de fièvre.", ipa: "/nɔ̃ ʒə nɛ pa də fjɛvʁ/", english: "No, I don't have a fever." },
+      { french: "Vous avez aussi le nez qui coule ?", ipa: "/vu.za.ve o.si lə ne ki kul/", english: "Do you also have a runny nose?" },
+      { french: "Oui, et je suis très fatigué.", ipa: "/wi e ʒə sɥi tʁɛ fa.ti.ɡe/", english: "Yes, and I'm very tired." },
+      { french: "Je peux vous proposer un médicament pour la gorge.", ipa: "/ʒə pø vu pʁɔ.po.ze œ̃ me.di.ka.mɑ̃ puʁ la ɡɔʁʒ/", english: "I can recommend a medicine for your throat." },
+      { french: "Est-ce que je dois le prendre après les repas ?", ipa: "/ɛs kə ʒə dwa lə pʁɑ̃dʁ a.pʁɛ le ʁə.pa/", english: "Should I take it after meals?" },
+      { french: "Oui, suivez les instructions sur la boîte.", ipa: "/wi sɥi.ve le.z‿ɛ̃stʁyk.sjɔ̃ syʁ la bwat/", english: "Yes, follow the instructions on the box." },
+      { french: "D'accord. Est-ce que je peux aussi prendre quelque chose pour la toux ?", ipa: "/da.kɔʁ ɛs kə ʒə pø o.si pʁɑ̃dʁ kɛlk ʃoz puʁ la tu/", english: "Okay. Can I also take something for my cough?" },
+      { french: "Oui, mais demandez conseil si vous prenez déjà d'autres médicaments.", ipa: "/wi mɛ də.mɑ̃.de kɔ̃.sɛj si vu pʁə.ne de.ʒa dotʁ me.di.ka.mɑ̃/", english: "Yes, but ask for advice if you're already taking other medicines." },
+      { french: "D'accord, merci pour votre conseil.", ipa: "/da.kɔʁ mɛʁ.si puʁ vɔtʁ kɔ̃.sɛj/", english: "Okay, thank you for your advice." },
+      { french: "Vous devez aussi boire beaucoup d'eau et vous reposer.", ipa: "/vu də.ve o.si bwaʁ bo.ku do e vu ʁə.po.ze/", english: "You should also drink plenty of water and rest." },
+      { french: "Oui, je vais rester à la maison aujourd'hui.", ipa: "/wi ʒə vɛ ʁɛs.te a la mɛ.zɔ̃ o.ʒuʁ.dɥi/", english: "Yes, I'm going to stay home today." },
+      { french: "Très bien. Bon rétablissement !", ipa: "/tʁɛ bjɛ̃ bɔ̃ ʁe.ta.blis.mɑ̃/", english: "Very good. Get well soon!" },
+      { french: "Merci beaucoup. Bonne journée !", ipa: "/mɛʁ.si bo.ku bɔn ʒuʁ.ne/", english: "Thank you very much. Have a nice day!" },
+    ],
+    conversationPairs: [
+      { question: "Bonjour ! Comment puis-je vous aider ?", answer: "Bonjour. Je ne me sens pas très bien." },
+      { question: "Qu'est-ce qui ne va pas ?", answer: "J'ai mal à la gorge et j'ai de la toux." },
+      { question: "Depuis combien de temps ?", answer: "Depuis deux jours." },
+      { question: "Est-ce que vous avez de la fièvre ?", answer: "Non, je n'ai pas de fièvre." },
+      { question: "Vous avez aussi le nez qui coule ?", answer: "Oui, et je suis très fatigué." },
+      { question: "Je peux vous proposer un médicament pour la gorge.", answer: "Est-ce que je dois le prendre après les repas ?" },
+      { question: "Oui, suivez les instructions sur la boîte.", answer: "D'accord. Est-ce que je peux aussi prendre quelque chose pour la toux ?" },
+      { question: "Oui, mais demandez conseil si vous prenez déjà d'autres médicaments.", answer: "D'accord, merci pour votre conseil." },
+      { question: "Vous devez aussi boire beaucoup d'eau et vous reposer.", answer: "Oui, je vais rester à la maison aujourd'hui." },
+      { question: "Très bien. Bon rétablissement !", answer: "Merci beaucoup. Bonne journée !" },
+    ],
+  },
 };
+
+const combinedHealthLesson = pastLessons[85];
+const healthVocabulary = combinedHealthLesson.words.slice(0, 13);
+const painAndFeelingVocabulary = combinedHealthLesson.words.slice(13, 26);
+const devoirVocabulary = combinedHealthLesson.words.slice(26, 39);
+const pharmacyConversationVocabulary = combinedHealthLesson.words.slice(39);
+
+Object.assign(pastLessons, {
+  85: {
+    title: "Lesson 85: Talking About Health",
+    category: "Health",
+    content:
+      "Learn essential French words for health, common illnesses, symptoms, and getting rest. Estimated study time: 10–15 minutes.",
+    summary: "Learn basic vocabulary for talking about health and illness.",
+    explanations: [
+      {
+        id: "lesson-85-explanation-1",
+        title: "Talk about health and illness",
+        body:
+          "Use la santé for health and malade for sick or ill. Learn words for a doctor, pharmacy, medicine, fever, cough, cold, headache, and sore throat.",
+      },
+    ],
+    words: healthVocabulary,
+  },
+  86: {
+    title: "Lesson 86: Describing Pain and How You Feel",
+    category: "Health",
+    content:
+      "Use avoir mal à to describe pain and learn useful ways to explain how you feel when you are sick. Estimated study time: 15–20 minutes.",
+    summary: "Describe where something hurts and explain common symptoms.",
+    explanations: [
+      {
+        id: "lesson-86-explanation-1",
+        title: "Say what hurts with avoir mal à",
+        body:
+          "Use avoir + mal + à + a body part to say that something hurts. The contractions are à + le = au, à + les = aux, while à + la stays à la. For example, J'ai mal au dos, J'ai mal à la gorge, and J'ai mal aux dents.",
+      },
+      {
+        id: "lesson-86-explanation-2",
+        title: "Describe how you feel",
+        body:
+          "Use Je suis malade (I'm sick), Je ne me sens pas bien (I don't feel well), J'ai de la fièvre (I have a fever), and Je tousse beaucoup (I cough a lot). You can also say J'ai attrapé un rhume, Je dois me reposer, and Je vais mieux.",
+      },
+    ],
+    words: painAndFeelingVocabulary,
+  },
+  87: {
+    title: "Lesson 87: Using Devoir for Necessity",
+    category: "Health",
+    content:
+      "Use devoir followed by an infinitive to talk about what you must or have to do when you are sick. Estimated study time: 10–15 minutes.",
+    summary: "Conjugate devoir and use it to express necessity.",
+    explanations: [
+      {
+        id: "lesson-87-explanation-1",
+        title: "Conjugate devoir",
+        body:
+          "Use je dois, tu dois, il/elle doit, nous devons, vous devez, and ils/elles doivent. Follow each form with an infinitive to express an obligation or necessity.",
+      },
+      {
+        id: "lesson-87-explanation-2",
+        title: "Use devoir with an infinitive",
+        body:
+          "Examples include Je dois dormir (I have to sleep), Tu dois te reposer (You need to rest), and Nous devons aller chez le médecin (We have to go to the doctor).",
+      },
+    ],
+    words: devoirVocabulary,
+  },
+  88: {
+    title: "Lesson 88: At the Pharmacy",
+    category: "Health",
+    content:
+      "Practise describing cold symptoms, asking about medicine, and following advice in a conversation at a pharmacy. Estimated study time: 15–20 minutes.",
+    summary: "Use health vocabulary and polite questions in a pharmacy conversation.",
+    explanations: [
+      {
+        id: "lesson-88-explanation-1",
+        title: "Ask for help at a pharmacy",
+        body:
+          "Explain your symptoms, say how long you have felt sick, ask how to take medicine, and follow the instructions on the box. You can finish with Bon rétablissement (Get well soon!).",
+      },
+    ],
+    dialogues: combinedHealthLesson.dialogues,
+    words: pharmacyConversationVocabulary,
+    conversationPairs: combinedHealthLesson.conversationPairs,
+  },
+});
 
 let nextVocabularyId = 737;
 let nextVocabularyOrder = 737;
@@ -456,7 +872,7 @@ for (const [lessonNumber, lesson] of Object.entries(pastLessons)) {
   }));
 }
 
-for (const lessonNumber of [72, 78]) {
+for (const lessonNumber of [72, 78, 84, 88, 93]) {
   for (const pair of pastLessons[lessonNumber].conversationPairs) {
     const questionWord = pastLessons[lessonNumber].words.find((word) => word.french === pair.question);
     const answerWord = pastLessons[lessonNumber].words.find((word) => word.french === pair.answer);
