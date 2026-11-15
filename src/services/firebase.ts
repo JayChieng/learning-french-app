@@ -18,13 +18,13 @@ import {
   collection,
   doc,
   addDoc,
+  arrayUnion,
   deleteDoc,
   deleteField,
   getDoc,
   getDocs,
   getFirestore,
   onSnapshot,
-  runTransaction,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -220,42 +220,52 @@ export async function readRemoteAppState(
 
 export async function writeRemoteAppState(
   userId: string,
-  state: AppState
+  progress: AppState
 ): Promise<void> {
-  const completedLessonIds = state.lessons
+  const userRef = doc(firestore, "users", userId);
+  const completedLessonIds = progress.lessons
     .filter((lesson) => lesson.status === "completed")
     .map((lesson) => lesson.id);
-
-  const userRef = doc(firestore, "users", userId);
-  await runTransaction(firestore, async (transaction) => {
-    const snapshot = await transaction.get(userRef);
-    const savedData = snapshot.data() as PersistedUserState | undefined;
-    const mergedQuizResults = { ...(savedData?.quizResults ?? {}) };
-
-    for (const [quizId, result] of Object.entries(state.quizResults)) {
-      const savedResult = mergedQuizResults[quizId];
-      if (!savedResult || result.updatedAt >= savedResult.updatedAt) {
-        mergedQuizResults[quizId] = result;
-      }
-    }
-
-    // update() replaces whole top-level fields (e.g. `quiz`), so stale legacy
-    // keys inside the saved map cannot fail the rules' strict key validation.
-    transaction.update(userRef, {
-      activities: state.activities,
-      activityDates: state.activityDates,
-      weeklyActivity: state.weeklyActivity,
-      quiz: {
-        currentQuestionIndex: state.quiz.currentQuestionIndex,
-        answeredQuestionIds: state.quiz.answeredQuestionIds,
-        correctAnswers: state.quiz.correctAnswers,
-        attempts: state.quiz.attempts,
-      },
-      quizResults: mergedQuizResults,
-      completedLessonIds: Array.from(
-        new Set([...(savedData?.completedLessonIds ?? []), ...completedLessonIds])
-      ),
-    });
+  const weeklyActivity = Array.from({ length: 7 }, (_, index) => {
+    const count = progress.weeklyActivity[index];
+    return Number.isInteger(count) ? Math.max(0, Math.min(100, count)) : 0;
+  });
+  const quiz = {
+    currentQuestionIndex: Math.max(
+      0,
+      Math.floor(progress.quiz.currentQuestionIndex) || 0
+    ),
+    answeredQuestionIds: progress.quiz.answeredQuestionIds
+      .filter((questionId) => typeof questionId === "string")
+      .slice(0, 200),
+    correctAnswers: Math.max(0, Math.floor(progress.quiz.correctAnswers) || 0),
+    attempts: Math.max(0, Math.floor(progress.quiz.attempts) || 0),
+  };
+  const quizResultUpdates = Object.fromEntries(
+    Object.entries(progress.quizResults)
+      .filter(([quizId]) => /^[A-Za-z0-9_-]+$/.test(quizId))
+      .map(([quizId, result]) => [`quizResults.${quizId}`, result])
+  );
+  await updateDoc(userRef, {
+    activities: progress.activities
+      .filter(
+        (activity) =>
+          typeof activity.id === "string" &&
+          typeof activity.date === "string" &&
+          typeof activity.message === "string"
+      )
+      .slice(0, 10),
+    activityDates: progress.activityDates
+      .filter(
+        (date) => typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)
+      )
+      .slice(0, 366),
+    weeklyActivity,
+    quiz,
+    completedLessonIds: arrayUnion(
+      ...completedLessonIds.filter((id) => typeof id === "string")
+    ),
+    ...quizResultUpdates,
   });
 }
 
@@ -426,7 +436,8 @@ function getMessageTime(value: unknown) {
 }
 
 export async function getLessonsFromFirestore(
-  completedLessonIds: string[] = []
+  completedLessonIds: string[] = [],
+  userRole: UserRole = "user"
 ): Promise<Lesson[]> {
   const snapshot = await getDocs(collection(firestore, "lessons"));
 
@@ -449,11 +460,42 @@ export async function getLessonsFromFirestore(
         order: data.order ?? index + 1,
       };
     }),
-    completedLessonIds
+    completedLessonIds,
+    userRole
   );
 }
 
+type LearningContent = {
+  lessonDetails: LessonDetail[];
+  vocabulary: VocabularyWord[];
+};
+
+let pendingLearningContentRead: Promise<LearningContent> | undefined;
+
+export async function getLearningContentFromFirestore(): Promise<LearningContent> {
+  if (!pendingLearningContentRead) {
+    pendingLearningContentRead = fetchLearningContentFromFirestore();
+  }
+
+  const pendingRead = pendingLearningContentRead;
+  try {
+    return await pendingRead;
+  } finally {
+    if (pendingLearningContentRead === pendingRead) {
+      pendingLearningContentRead = undefined;
+    }
+  }
+}
+
 export async function getLessonDetailsFromFirestore(): Promise<LessonDetail[]> {
+  return (await getLearningContentFromFirestore()).lessonDetails;
+}
+
+export async function getVocabularyFromFirestore(): Promise<VocabularyWord[]> {
+  return (await getLearningContentFromFirestore()).vocabulary;
+}
+
+async function fetchLearningContentFromFirestore(): Promise<LearningContent> {
   const [detailSnapshot, vocabularySnapshot] = await Promise.all([
     getDocs(collection(firestore, "lessonDetails")),
     getDocs(collection(firestore, "vocabulary")),
@@ -496,7 +538,7 @@ export async function getLessonDetailsFromFirestore(): Promise<LessonDetail[]> {
     })
   );
 
-  return buildLessonDetails(
+  const lessonDetails = buildLessonDetails(
     detailSnapshot.docs.map((docSnapshot) => {
       const data = docSnapshot.data() as Omit<LessonDetail, "vocabulary">;
 
@@ -509,50 +551,24 @@ export async function getLessonDetailsFromFirestore(): Promise<LessonDetail[]> {
     }),
     vocabulary
   );
+
+  return { lessonDetails, vocabulary };
 }
 
-export async function getVocabularyFromFirestore(): Promise<VocabularyWord[]> {
-  const snapshot = await getDocs(collection(firestore, "vocabulary"));
-
-  return buildVocabularyWords(
-    snapshot.docs.map((docSnapshot) => {
-      const data = docSnapshot.data() as {
-        french: string;
-        pronunciationText?: string;
-        english: string;
-        ipa?: string;
-        category?: string;
-        lessonId: string;
-        example?: string;
-        icon?: string;
-        order?: number;
-      };
-
-      return {
-        id: docSnapshot.id,
-        lessonId: data.lessonId,
-        french: data.french,
-        pronunciationText: data.pronunciationText,
-        english: data.english,
-        category: data.category ?? "general",
-        example: data.example,
-        icon: data.icon,
-        order: data.order,
-        ipa: data.ipa,
-      };
-    })
-  );
-}
-
-export async function getQuizzesFromFirestore(): Promise<QuizTopic[]> {
-  const [snapshot, vocabularySnapshot] = await Promise.all([
+export async function getQuizzesFromFirestore(
+  knownVocabulary?: Pick<VocabularyWord, "french" | "english">[]
+): Promise<QuizTopic[]> {
+  const [snapshot, vocabulary] = await Promise.all([
     getDocs(collection(firestore, "quizzes")),
-    getDocs(collection(firestore, "vocabulary")),
+    knownVocabulary
+      ? Promise.resolve(knownVocabulary)
+      : getDocs(collection(firestore, "vocabulary")).then((vocabularySnapshot) =>
+          vocabularySnapshot.docs.map((document) => {
+            const data = document.data() as { french?: string; english?: string };
+            return { french: data.french ?? "", english: data.english ?? "" };
+          })
+        ),
   ]);
-  const vocabulary = vocabularySnapshot.docs.map((document) => {
-    const data = document.data() as { french?: string; english?: string };
-    return { french: data.french ?? "", english: data.english ?? "" };
-  });
   const normalizeTerm = (value: string) =>
     value
       .normalize("NFD")
@@ -673,9 +689,11 @@ function buildLessons(
     content: string;
     order?: number;
   }>,
-  completedLessonIds: string[] = []
+  completedLessonIds: string[] = [],
+  userRole: UserRole = "user"
 ): Lesson[] {
   const completedSet = new Set(completedLessonIds);
+  const isAdmin = userRole === "admin" || userRole === "super_admin";
 
   const rawLessons = sourceLessons
     .map((lesson) => {
@@ -700,6 +718,7 @@ function buildLessons(
   return rawLessons.map((lesson, index, array) => {
     const previousLesson = array[index - 1];
     const isUnlocked =
+      isAdmin ||
       index === 0 ||
       Boolean(previousLesson && (previousLesson.status === "completed" || completedSet.has(previousLesson.id)));
 

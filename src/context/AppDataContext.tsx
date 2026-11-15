@@ -29,6 +29,7 @@ import type {
   Lesson,
   LessonDetail,
   QuizTopicResult,
+  UserRole,
   VocabularyWord,
 } from "../types/app";
 
@@ -81,12 +82,13 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     stateRef.current = state;
   }, [state]);
 
-  const loadLearningContent = async (completedLessonIds?: string[]) => {
+  const loadLearningContent = async (completedLessonIds?: string[], userRole?: UserRole) => {
     const ids = completedLessonIds ?? stateRef.current.lessons
       .filter((lesson) => lesson.status === "completed")
       .map((lesson) => lesson.id);
+    const role = userRole ?? stateRef.current.auth.role ?? "user";
     const [lessons, lessonDetails, vocabulary] = await Promise.all([
-      getLessonsFromFirestore(ids),
+      getLessonsFromFirestore(ids, role),
       getLessonDetailsFromFirestore(),
       getVocabularyFromFirestore(),
     ]);
@@ -202,7 +204,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
 
       if (!userId) {
         const [lessons, lessonDetails, vocabulary] = await Promise.all([
-          getLessonsFromFirestore(),
+          getLessonsFromFirestore([], "user"),
           getLessonDetailsFromFirestore(),
           getVocabularyFromFirestore(),
         ]);
@@ -227,7 +229,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       const completedLessonIds = remoteState?.completedLessonIds ?? [];
 
       const [lessons, lessonDetails, vocabulary] = await Promise.all([
-        getLessonsFromFirestore(completedLessonIds),
+        getLessonsFromFirestore(completedLessonIds, stateRef.current.auth.role),
         getLessonDetailsFromFirestore(),
         getVocabularyFromFirestore(),
       ]);
