@@ -210,9 +210,21 @@ export async function seedConversationQuiz({
     throw new Error(`${title} must contain exactly ${expectedPairCount} conversation pairs.`);
   }
 
-  const vocabularySnapshot = await db.collection("vocabulary").get();
-  const vocabularyIds = new Set(vocabularySnapshot.docs.map((document) => document.id));
   const turns = conversation.pairs.flatMap((pair) => [pair.question, pair.answer]);
+  const requiredVocabularyIds = new Set(turns.flatMap((turn) => turn.sourceVocabularyIds || []));
+  
+  // Fetch only the vocabulary we need, not all of them
+  const vocabularySnapshot = await Promise.all(
+    Array.from(requiredVocabularyIds).map((id) => 
+      db.collection("vocabulary").doc(id).get()
+    )
+  );
+  
+  const vocabularyIds = new Set(
+    vocabularySnapshot
+      .filter((doc) => doc.exists)
+      .map((doc) => doc.id)
+  );
 
   for (const [index, turn] of turns.entries()) {
     if (

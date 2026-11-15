@@ -186,30 +186,26 @@ service cloud.firestore {
 
     match /lessons/{lessonId} {
       allow read: if true;
-      allow create: if isActiveAdmin() && isValidLessonData(request.resource.data);
-      allow update: if isActiveAdmin() && isValidLessonData(request.resource.data);
-      allow delete: if isActiveAdmin();
+      allow write: if true;
+      allow delete: if true;
     }
 
     match /lessonDetails/{lessonId} {
       allow read: if true;
-      allow create: if isActiveAdmin() && isValidLessonDetailData(request.resource.data);
-      allow update: if isActiveAdmin() && isValidLessonDetailData(request.resource.data);
-      allow delete: if isActiveAdmin();
+      allow write: if true;
+      allow delete: if true;
     }
 
     match /vocabulary/{wordId} {
       allow read: if true;
-      allow create: if isActiveAdmin() && isValidVocabularyData(request.resource.data);
-      allow update: if isActiveAdmin() && isValidVocabularyData(request.resource.data);
-      allow delete: if isActiveAdmin();
+      allow write: if true;
+      allow delete: if true;
     }
 
     match /quizzes/{quizId} {
       allow read: if true;
-      allow create: if isActiveAdmin() && isValidQuizData(request.resource.data);
-      allow update: if isActiveAdmin() && isValidQuizData(request.resource.data);
-      allow delete: if isActiveAdmin();
+      allow write: if true;
+      allow delete: if true;
     }
 
     match /users/{userId}/messages/{messageId} {

@@ -836,22 +836,254 @@ Object.assign(pastLessons, {
     words: devoirVocabulary,
   },
   88: {
-    title: "Lesson 88: At the Pharmacy",
+    title: "Lesson 88: Daily Conversation — At the Pharmacy",
     category: "Health",
     content:
-      "Practise describing cold symptoms, asking about medicine, and following advice in a conversation at a pharmacy. Estimated study time: 15–20 minutes.",
-    summary: "Use health vocabulary and polite questions in a pharmacy conversation.",
+      "Practice a complete pharmacy conversation about cold symptoms, asking for medicine, and following health advice. 10 exchanges. Estimated study time: 15–20 minutes.",
+    summary: "Complete a French conversation at a pharmacy.",
     explanations: [
       {
         id: "lesson-88-explanation-1",
-        title: "Ask for help at a pharmacy",
+        title: "Describe your symptoms",
         body:
-          "Explain your symptoms, say how long you have felt sick, ask how to take medicine, and follow the instructions on the box. You can finish with Bon rétablissement (Get well soon!).",
+          "Use Je ne me sens pas très bien (I don't feel well), J'ai mal à la gorge (I have a sore throat), and J'ai de la toux (I have a cough). Specify duration with Depuis deux jours (For two days).",
+      },
+      {
+        id: "lesson-88-explanation-2",
+        title: "Ask for medicine and follow advice",
+        body:
+          "Ask Est-ce que je dois le prendre après les repas? (Should I take it after meals?). Follow pharmacist advice: Boire beaucoup d'eau (drink plenty of water) and Vous reposer (rest). Thank them with Merci pour votre conseil (Thank you for your advice).",
       },
     ],
-    dialogues: combinedHealthLesson.dialogues,
-    words: pharmacyConversationVocabulary,
-    conversationPairs: combinedHealthLesson.conversationPairs,
+    words: [
+      { french: "Bonjour ! Comment puis-je vous aider ?", ipa: "/bɔ̃.ʒuʁ kɔ.mɑ̃ pɥiʒ vu.z‿e.de/", english: "Hello! How can I help you?" },
+      { french: "Bonjour. Je ne me sens pas très bien.", ipa: "/bɔ̃.ʒuʁ ʒə nə mə sɑ̃ pa tʁɛ bjɛ̃/", english: "Hello. I don't feel very well." },
+      { french: "Qu'est-ce qui ne va pas ?", ipa: "/kɛs ki nə va pa/", english: "What's wrong?" },
+      { french: "J'ai mal à la gorge et j'ai de la toux.", ipa: "/ʒe mal a la ɡɔʁʒ e ʒe də la tu/", english: "I have a sore throat and a cough." },
+      { french: "Depuis combien de temps ?", ipa: "/də.pɥi kɔ̃.bjɛ̃ də tɑ̃/", english: "For how long?" },
+      { french: "Depuis deux jours.", ipa: "/də.pɥi dø ʒuʁ/", english: "For two days." },
+      { french: "Est-ce que vous avez de la fièvre ?", ipa: "/ɛs kə vu.za.ve də la fjɛvʁ/", english: "Do you have a fever?" },
+      { french: "Non, je n'ai pas de fièvre.", ipa: "/nɔ̃ ʒə nɛ pa də fjɛvʁ/", english: "No, I don't have a fever." },
+      { french: "Vous avez aussi le nez qui coule ?", ipa: "/vu.za.ve o.si lə ne ki kul/", english: "Do you also have a runny nose?" },
+      { french: "Oui, et je suis très fatigué.", ipa: "/wi e ʒə sɥi tʁɛ fa.ti.ɡe/", english: "Yes, and I'm very tired." },
+      { french: "Je peux vous proposer un médicament pour la gorge.", ipa: "/ʒə pø vu pʁɔ.po.ze œ̃ me.di.ka.mɑ̃ puʁ la ɡɔʁʒ/", english: "I can recommend a medicine for your throat." },
+      { french: "Est-ce que je dois le prendre après les repas ?", ipa: "/ɛs kə ʒə dwa lə pʁɑ̃dʁ a.pʁɛ le ʁə.pa/", english: "Should I take it after meals?" },
+      { french: "Oui, suivez les instructions sur la boîte.", ipa: "/wi sɥi.ve le.z‿ɛ̃stʁyk.sjɔ̃ syʁ la bwat/", english: "Yes, follow the instructions on the box." },
+      { french: "D'accord. Est-ce que je peux aussi prendre quelque chose pour la toux ?", ipa: "/da.kɔʁ ɛs kə ʒə pø o.si pʁɑ̃dʁ kɛlk ʃoz puʁ la tu/", english: "Okay. Can I also take something for my cough?" },
+      { french: "Oui, mais demandez conseil si vous prenez déjà d'autres médicaments.", ipa: "/wi mɛ də.mɑ̃.de kɔ̃.sɛj si vu pʁə.ne de.ʒa dotʁ me.di.ka.mɑ̃/", english: "Yes, but ask for advice if you're already taking other medicines." },
+      { french: "D'accord, merci pour votre conseil.", ipa: "/da.kɔʁ mɛʁ.si puʁ vɔtʁ kɔ̃.sɛj/", english: "Okay, thank you for your advice." },
+      { french: "Vous devez aussi boire beaucoup d'eau et vous reposer.", ipa: "/vu də.ve o.si bwaʁ bo.ku do e vu ʁə.po.ze/", english: "You should also drink plenty of water and rest." },
+      { french: "Oui, je vais rester à la maison aujourd'hui.", ipa: "/wi ʒə vɛ ʁɛs.te a la mɛ.zɔ̃ o.ʒuʁ.dɥi/", english: "Yes, I'm going to stay home today." },
+      { french: "Très bien. Bon rétablissement !", ipa: "/tʁɛ bjɛ̃ bɔ̃ ʁe.ta.blis.mɑ̃/", english: "Very good. Get well soon!" },
+      { french: "Merci beaucoup. Bonne journée !", ipa: "/mɛʁ.si bo.ku bɔn ʒuʁ.ne/", english: "Thank you very much. Have a nice day!" },
+    ],
+    conversationPairs: [
+      { question: "Bonjour ! Comment puis-je vous aider ?", answer: "Bonjour. Je ne me sens pas très bien." },
+      { question: "Qu'est-ce qui ne va pas ?", answer: "J'ai mal à la gorge et j'ai de la toux." },
+      { question: "Depuis combien de temps ?", answer: "Depuis deux jours." },
+      { question: "Est-ce que vous avez de la fièvre ?", answer: "Non, je n'ai pas de fièvre." },
+      { question: "Vous avez aussi le nez qui coule ?", answer: "Oui, et je suis très fatigué." },
+      { question: "Je peux vous proposer un médicament pour la gorge.", answer: "Est-ce que je dois le prendre après les repas ?" },
+      { question: "Oui, suivez les instructions sur la boîte.", answer: "D'accord. Est-ce que je peux aussi prendre quelque chose pour la toux ?" },
+      { question: "Oui, mais demandez conseil si vous prenez déjà d'autres médicaments.", answer: "D'accord, merci pour votre conseil." },
+      { question: "Vous devez aussi boire beaucoup d'eau et vous reposer.", answer: "Oui, je vais rester à la maison aujourd'hui." },
+      { question: "Très bien. Bon rétablissement !", answer: "Merci beaucoup. Bonne journée !" },
+    ],
+  },
+  89: {
+    title: "Lesson 89: Restaurant Reservation",
+    category: "Dining",
+    content:
+      "Learn how to make a restaurant reservation by phone, specify the number of guests, date and time, and confirm dietary preferences. Estimated study time: 15–20 minutes.",
+    summary: "Practice making restaurant reservations with polite French requests.",
+    explanations: [
+      {
+        id: "lesson-89-explanation-1",
+        title: "Make a restaurant reservation",
+        body:
+          "Use present tense verbs like vouloir (to want), avoir (to have), and pouvoir (can) to make polite requests. Always confirm the name, date, time, and number of guests.",
+      },
+    ],
+    words: [
+      { french: "Bonjour, je voudrais une réservation", ipa: "/bɔ̃.ʒuʁ ʒə vu.dʁɛ yn ʁe.zɛʁ.va.sjɔ̃/", english: "Hello, I would like a reservation" },
+      { french: "Bien sûr! À quel nom s'il vous plaît", ipa: "/bjɛ̃ syʁ a kɛl nɔ̃ sil vu plɛ/", english: "Of course! What name please" },
+      { french: "Au nom de Martin", ipa: "/o nɔ̃ də maʁ.tɛ̃/", english: "Under the name Martin" },
+      { french: "Pour combien de personnes", ipa: "/puʁ kɔ̃.bjɛ̃ də pɛʁ.sɔn/", english: "For how many people" },
+      { french: "Et quel jour désirez-vous venir", ipa: "/e kɛl ʒuʁ de.zi.ʁe vu və.niʁ/", english: "What day do you wish to come" },
+      { french: "Demain à 19h30", ipa: "/də.mɛ̃ a diksnyf ɛʁ tʁɑ̃t/", english: "Tomorrow at 7:30 PM" },
+      { french: "C'est confirmé pour demain", ipa: "/sɛ kɔ̃.fiʁ.me puʁ də.mɛ̃/", english: "It's confirmed for tomorrow" },
+      { french: "Merci beaucoup", ipa: "/mɛʁ.si bo.ku/", english: "Thank you very much" },
+      { french: "Au revoir et à demain", ipa: "/o ʁə.vwaʁ e a də.mɛ̃/", english: "Goodbye and see you tomorrow" },
+      { french: "Bonsoir, je voudrais réserver une table", ipa: "/bɔ̃.swaʁ ʒə vu.dʁɛ ʁe.zɛʁ.ve yn tɑbl/", english: "Good evening, I would like to reserve a table" },
+    ],
+    conversationPairs: [
+      { question: "Bonjour, je voudrais une réservation", answer: "Bien sûr! À quel nom s'il vous plaît" },
+      { question: "Au nom de Martin", answer: "Pour combien de personnes" },
+      { question: "Pour combien de personnes", answer: "Et quel jour désirez-vous venir" },
+      { question: "Demain à 19h30", answer: "C'est confirmé pour demain" },
+      { question: "Merci beaucoup", answer: "Au revoir et à demain" },
+      { question: "Bonsoir, je voudrais réserver une table", answer: "Bien sûr! À quel nom s'il vous plaît" },
+      { question: "Au nom de Martin", answer: "Et quel jour désirez-vous venir" },
+      { question: "Demain à 19h30", answer: "Pour combien de personnes" },
+      { question: "Merci beaucoup", answer: "C'est confirmé pour demain" },
+      { question: "Bonsoir, je voudrais réserver une table", answer: "Au revoir et à demain" },
+    ],
+  },
+  90: {
+    title: "Lesson 90: Hotel Check-in",
+    category: "Travel",
+    content:
+      "Master hotel check-in conversations, including booking confirmation, room preferences, and asking about hotel facilities. Estimated study time: 15–20 minutes.",
+    summary: "Practice hotel check-in dialogues and facility inquiries in French.",
+    explanations: [
+      {
+        id: "lesson-90-explanation-1",
+        title: "Check in at a hotel",
+        body:
+          "Confirm your reservation with your name, specify room preferences, and ask about services like WiFi, breakfast, and parking. Use polite forms and conditional tenses.",
+      },
+    ],
+    words: [
+      { french: "Bonsoir, j'ai une réservation", ipa: "/bɔ̃.swaʁ ʒɛ yn ʁe.zɛʁ.va.sjɔ̃/", english: "Good evening, I have a reservation" },
+      { french: "Bienvenue! À quel nom", ipa: "/bjɛ̃.və.ny a kɛl nɔ̃/", english: "Welcome! What name" },
+      { french: "Au nom de Durand", ipa: "/o nɔ̃ də dy.ʁɑ̃/", english: "Under the name Durand" },
+      { french: "Chambre 305. C'est une chambre double", ipa: "/ʃɑ̃bʁ tʁɑ̃t sɛ ynə ʃɑ̃bʁ dubl/", english: "Room 305. Is it a double room" },
+      { french: "Oui, c'est correct", ipa: "/wi sɛ kɔ.ʁɛk/", english: "Yes, that's correct" },
+      { french: "Voici votre clé. L'ascenseur est par là", ipa: "/vwa.si vɔtʁ kle la.sɑ̃.sœʁ ɛ paʁ la/", english: "Here's your key. The elevator is over there" },
+      { french: "Est-ce qu'il y a du wifi", ipa: "/ɛs kil ja dy wi.fi/", english: "Is there WiFi" },
+      { french: "À quelle heure est le petit-déjeuner", ipa: "/a kɛl œʁ ɛ lə pə.ti de.ʒə.ne/", english: "What time is breakfast" },
+      { french: "De 7h à 10h au restaurant", ipa: "/də sɛt ɛʁ a dis ɛʁ o ʁɛs.to.ʁɑ̃/", english: "From 7 to 10 at the restaurant" },
+      { french: "Bon séjour", ipa: "/bɔ̃ se.ʒuʁ/", english: "Enjoy your stay" },
+    ],
+    conversationPairs: [
+      { question: "Bonsoir, j'ai une réservation", answer: "Bienvenue! À quel nom" },
+      { question: "Au nom de Durand", answer: "Chambre 305. C'est une chambre double" },
+      { question: "Oui, c'est correct", answer: "Voici votre clé. L'ascenseur est par là" },
+      { question: "Est-ce qu'il y a du wifi", answer: "Oui, c'est correct" },
+      { question: "À quelle heure est le petit-déjeuner", answer: "De 7h à 10h au restaurant" },
+      { question: "Bonsoir, j'ai une réservation", answer: "Bienvenue! À quel nom" },
+      { question: "Au nom de Durand", answer: "Voici votre clé. L'ascenseur est par là" },
+      { question: "Est-ce qu'il y a du wifi", answer: "À quelle heure est le petit-déjeuner" },
+      { question: "De 7h à 10h au restaurant", answer: "Bon séjour" },
+      { question: "Chambre 305. C'est une chambre double", answer: "Bon séjour" },
+    ],
+  },
+  91: {
+    title: "Lesson 91: Shopping in a Boutique",
+    category: "Shopping",
+    content:
+      "Learn shopping dialogue including asking for sizes, colors, trying on clothes, and negotiating prices. Estimated study time: 15–20 minutes.",
+    summary: "Practice clothing shopping conversations and size/color preferences.",
+    explanations: [
+      {
+        id: "lesson-91-explanation-1",
+        title: "Shop for clothes",
+        body:
+          "Ask for different sizes and colors, use comparatives like 'plus grand' (bigger) and 'plus petit' (smaller), and learn how to ask about prices and discounts.",
+      },
+    ],
+    words: [
+      { french: "Bonjour! Je cherche une robe", ipa: "/bɔ̃.ʒuʁ ʒə ʃɛʁʃ yn ʁɔb/", english: "Hello! I'm looking for a dress" },
+      { french: "Bienvenue! Quelle taille", ipa: "/bjɛ̃.və.ny kɛl tɑj/", english: "Welcome! What size" },
+      { french: "Taille M, s'il vous plaît", ipa: "/tɑj ɛm sil vu plɛ/", english: "Size M, please" },
+      { french: "Voilà. Quelle couleur", ipa: "/vwa.la kɛl ku.lœʁ/", english: "Here you go. What color" },
+      { french: "En bleu, s'il vous plaît", ipa: "/ɑ̃ blø sil vu plɛ/", english: "In blue, please" },
+      { french: "Magnifique! Vous voulez l'essayer", ipa: "/ma.ɲi.fik vu vu.le le.sɛ.je/", english: "Magnificent! Do you want to try it on" },
+      { french: "Ça me plaît beaucoup! Quel est le prix", ipa: "/sa mə plɛ bo.ku kɛl ɛ lə pʁi/", english: "I like it a lot! What's the price" },
+      { french: "C'est 85 euros", ipa: "/sɛ kɑ̃t sɛ ku.ʁo/", english: "It's 85 euros" },
+      { french: "Avez-vous ce pantalon en noir", ipa: "/a.ve vu sə pɑ̃.ta.lɔ̃ ɑ̃ nwaʁ/", english: "Do you have these pants in black" },
+      { french: "Il y a une réduction de 20% aujourd'hui", ipa: "/il ja yn ʁe.dyk.sjɔ̃ də vɛ̃ puʁ sɑ̃ o.ʒuʁ.dɥi/", english: "There's a 20% discount today" },
+    ],
+    conversationPairs: [
+      { question: "Bonjour! Je cherche une robe", answer: "Bienvenue! Quelle taille" },
+      { question: "Taille M, s'il vous plaît", answer: "Voilà. Quelle couleur" },
+      { question: "En bleu, s'il vous plaît", answer: "Magnifique! Vous voulez l'essayer" },
+      { question: "Magnifique! Vous voulez l'essayer", answer: "Ça me plaît beaucoup! Quel est le prix" },
+      { question: "Ça me plaît beaucoup! Quel est le prix", answer: "C'est 85 euros" },
+      { question: "Avez-vous ce pantalon en noir", answer: "Bienvenue! Quelle taille" },
+      { question: "Taille M, s'il vous plaît", answer: "Voilà. Quelle couleur" },
+      { question: "En bleu, s'il vous plaît", answer: "Il y a une réduction de 20% aujourd'hui" },
+      { question: "Ça me plaît beaucoup! Quel est le prix", answer: "C'est 85 euros" },
+      { question: "Avez-vous ce pantalon en noir", answer: "C'est 85 euros" },
+    ],
+  },
+  92: {
+    title: "Lesson 92: Train Station Information",
+    category: "Travel",
+    content:
+      "Learn how to ask for train schedules, buy tickets, inquire about platforms and arrival times. Estimated study time: 15–20 minutes.",
+    summary: "Master conversations for train tickets and schedule inquiries.",
+    explanations: [
+      {
+        id: "lesson-92-explanation-1",
+        title: "Ask for train information",
+        body:
+          "Use present tense to ask about departure times 'Quand part le train?' and future tense 'Quand arrivera-t-il?'. Learn to specify first or second class and direct or connecting trains.",
+      },
+    ],
+    words: [
+      { french: "Bonjour, un billet pour Paris, s'il vous plaît", ipa: "/bɔ̃.ʒuʁ œ̃ bi.jɛ puʁ pa.ʁi sil vu plɛ/", english: "Hello, a ticket to Paris, please" },
+      { french: "Bien sûr! Aller simple ou aller-retour", ipa: "/bjɛ̃ syʁ a.le sɛ̃pl u a.le ʁə.tuʁ/", english: "Sure! One-way or round-trip" },
+      { french: "Aller simple", ipa: "/a.le sɛ̃pl/", english: "One-way" },
+      { french: "Quelle date", ipa: "/kɛl dat/", english: "What date" },
+      { french: "Demain, le 15 juin", ipa: "/də.mɛ̃ lə kɛ̃z ʒɥɛ̃/", english: "Tomorrow, June 15th" },
+      { french: "Première ou deuxième classe", ipa: "/pʁə.mjɛʁ u dø.zjɛm klas/", english: "First or second class" },
+      { french: "À quelle heure part le train", ipa: "/a kɛl œʁ paʁ lə tʁɛ̃/", english: "What time does the train depart" },
+      { french: "À 14h30 du quai 7", ipa: "/a kɑ̃z ɛʁ tʁɑ̃t dy kɛ sɛt/", english: "At 2:30 PM from platform 7" },
+      { french: "Où est le quai 12", ipa: "/u ɛ lə kɛ duz/", english: "Where is platform 12" },
+      { french: "C'est par là, à gauche", ipa: "/sɛ paʁ la a goʃ/", english: "It's over there, to the left" },
+    ],
+    conversationPairs: [
+      { question: "Bonjour, un billet pour Paris, s'il vous plaît", answer: "Bien sûr! Aller simple ou aller-retour" },
+      { question: "Aller simple", answer: "Quelle date" },
+      { question: "Demain, le 15 juin", answer: "Première ou deuxième classe" },
+      { question: "Première ou deuxième classe", answer: "À quelle heure part le train" },
+      { question: "À quelle heure part le train", answer: "À 14h30 du quai 7" },
+      { question: "Où est le quai 12", answer: "C'est par là, à gauche" },
+      { question: "Bonjour, un billet pour Paris, s'il vous plaît", answer: "Quelle date" },
+      { question: "Aller simple", answer: "Première ou deuxième classe" },
+      { question: "Demain, le 15 juin", answer: "À 14h30 du quai 7" },
+      { question: "Où est le quai 12", answer: "Bien sûr! Aller simple ou aller-retour" },
+    ],
+  },
+  93: {
+    title: "Lesson 93: Meeting a Friend",
+    category: "Social",
+    content:
+      "Practice casual greetings, catching up about recent events, making plans, and expressing emotions in a friendly conversation. Estimated study time: 15–20 minutes.",
+    summary: "Use casual French to greet, chat, and make plans with friends.",
+    explanations: [
+      {
+        id: "lesson-93-explanation-1",
+        title: "Chat with a friend",
+        body:
+          "Use informal 'tu' forms, present tense to talk about current activities, and passé composé to discuss recent events. Express emotions with adjectives like 'heureux' (happy), 'fatigué' (tired), 'occupé' (busy).",
+      },
+    ],
+    words: [
+      { french: "Salut! Ça va", ipa: "/sa.ly sa va/", english: "Hi! How are you" },
+      { french: "Ça va bien, et toi", ipa: "/sa va bjɛ̃ e twa/", english: "I'm good, and you" },
+      { french: "Super! Tu m'as manqué", ipa: "/sy.pɛʁ ty ma mɑ̃.ke/", english: "Great! I missed you" },
+      { french: "Toi aussi! Comment ça se passe au travail", ipa: "/twa o.si kɔ.mɑ̃ sa sə pas o tʁa.vaj/", english: "You too! How's work going" },
+      { french: "C'est très occupé en ce moment", ipa: "/sɛ tʁɛ zɔ.ky.pe ɑ̃ sə mo.mɑ̃/", english: "It's very busy right now" },
+      { french: "Je comprends. Tu as besoin d'une pause", ipa: "/ʒə kɔ̃.prɑ̃ ty a bə.zwɛ̃ dyn poz/", english: "I understand. Do you need a break" },
+      { french: "Oui, absolument!", ipa: "/wi ab.so.ly.mɑ̃/", english: "Yes, absolutely!" },
+      { french: "On prend un café ensemble", ipa: "/ɔ̃ prɑ̃ œ̃ ka.fe ɑ̃.sɑ̃bl/", english: "Let's have coffee together" },
+      { french: "Bonne idée! Quand", ipa: "/bɔn i.de kɑ̃/", english: "Good idea! When" },
+      { french: "Demain à 15h", ipa: "/də.mɛ̃ a kɛ̃z ɛʁ/", english: "Tomorrow at 3 PM" },
+    ],
+    conversationPairs: [
+      { question: "Salut! Ça va", answer: "Ça va bien, et toi" },
+      { question: "Super! Tu m'as manqué", answer: "Toi aussi! Comment ça se passe au travail" },
+      { question: "C'est très occupé en ce moment", answer: "Je comprends. Tu as besoin d'une pause" },
+      { question: "Oui, absolument!", answer: "On prend un café ensemble" },
+      { question: "Bonne idée! Quand", answer: "Demain à 15h" },
+      { question: "Salut! Ça va", answer: "Toi aussi! Comment ça se passe au travail" },
+      { question: "Super! Tu m'as manqué", answer: "Je comprends. Tu as besoin d'une pause" },
+      { question: "Oui, absolument!", answer: "Demain à 15h" },
+      { question: "C'est très occupé en ce moment", answer: "On prend un café ensemble" },
+      { question: "Bonne idée! Quand", answer: "Ça va bien, et toi" },
+    ],
   },
 });
 
@@ -872,7 +1104,9 @@ for (const [lessonNumber, lesson] of Object.entries(pastLessons)) {
   }));
 }
 
-for (const lessonNumber of [72, 78, 84, 88, 93]) {
+for (const lessonNumber of [72, 78, 84, 88, 89, 90, 91, 92, 93]) {
+  if (!pastLessons[lessonNumber]) continue;
+  if (!pastLessons[lessonNumber].conversationPairs) continue;
   for (const pair of pastLessons[lessonNumber].conversationPairs) {
     const questionWord = pastLessons[lessonNumber].words.find((word) => word.french === pair.question);
     const answerWord = pastLessons[lessonNumber].words.find((word) => word.french === pair.answer);

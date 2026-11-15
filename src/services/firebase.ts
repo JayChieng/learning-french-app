@@ -435,14 +435,89 @@ function getMessageTime(value: unknown) {
   return 0;
 }
 
+// Cache for lessons data
+const LESSONS_CACHE_KEY = "app_lessons_cache";
+const LESSONS_CACHE_TIMESTAMP_KEY = "app_lessons_cache_timestamp";
+const LESSONS_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+
+function getCachedLessonDocuments(): Array<{
+  id: string;
+  title: string;
+  category: string;
+  level: string;
+  content: string;
+  order?: number;
+}> | null {
+  try {
+    const timestamp = localStorage.getItem(LESSONS_CACHE_TIMESTAMP_KEY);
+    if (!timestamp) return null;
+
+    const cacheTime = parseInt(timestamp, 10);
+    const now = Date.now();
+
+    // Check if cache has expired
+    if (now - cacheTime > LESSONS_CACHE_TTL_MS) {
+      // Clear expired cache
+      localStorage.removeItem(LESSONS_CACHE_KEY);
+      localStorage.removeItem(LESSONS_CACHE_TIMESTAMP_KEY);
+      return null;
+    }
+
+    const cached = localStorage.getItem(LESSONS_CACHE_KEY);
+    if (!cached) return null;
+
+    return JSON.parse(cached) as Array<{
+      id: string;
+      title: string;
+      category: string;
+      level: string;
+      content: string;
+      order?: number;
+    }>;
+  } catch (error) {
+    console.warn("Failed to retrieve cached lessons:", error);
+    return null;
+  }
+}
+
+function setCachedLessons(
+  lessons: Array<{
+    id: string;
+    title: string;
+    category: string;
+    level: string;
+    content: string;
+    order?: number;
+  }>
+): void {
+  try {
+    localStorage.setItem(LESSONS_CACHE_KEY, JSON.stringify(lessons));
+    localStorage.setItem(LESSONS_CACHE_TIMESTAMP_KEY, Date.now().toString());
+  } catch (error) {
+    console.warn("Failed to cache lessons:", error);
+  }
+}
+
+export function clearLessonsCache(): void {
+  try {
+    localStorage.removeItem(LESSONS_CACHE_KEY);
+    localStorage.removeItem(LESSONS_CACHE_TIMESTAMP_KEY);
+  } catch (error) {
+    console.warn("Failed to clear lessons cache:", error);
+  }
+}
+
 export async function getLessonsFromFirestore(
   completedLessonIds: string[] = [],
   userRole: UserRole = "user"
 ): Promise<Lesson[]> {
-  const snapshot = await getDocs(collection(firestore, "lessons"));
+  // Try to get cached lessons first
+  let lessonDocuments = getCachedLessonDocuments();
 
-  return buildLessons(
-    snapshot.docs.map((docSnapshot, index) => {
+  // If not cached, fetch from Firestore
+  if (!lessonDocuments) {
+    const snapshot = await getDocs(collection(firestore, "lessons"));
+    lessonDocuments = snapshot.docs.map((docSnapshot, index) => {
       const data = docSnapshot.data() as {
         title: string;
         category: string;
@@ -459,10 +534,13 @@ export async function getLessonsFromFirestore(
         content: data.content,
         order: data.order ?? index + 1,
       };
-    }),
-    completedLessonIds,
-    userRole
-  );
+    });
+
+    // Cache the fetched lessons
+    setCachedLessons(lessonDocuments);
+  }
+
+  return buildLessons(lessonDocuments, completedLessonIds, userRole);
 }
 
 type LearningContent = {
@@ -472,7 +550,66 @@ type LearningContent = {
 
 let pendingLearningContentRead: Promise<LearningContent> | undefined;
 
+// Cache learning content in localStorage to reduce Firestore reads
+const LEARNING_CONTENT_CACHE_KEY = "app_learning_content";
+const LEARNING_CONTENT_CACHE_TIMESTAMP_KEY = "app_learning_content_timestamp";
+const LEARNING_CONTENT_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+
+function getCachedLearningContent(): LearningContent | null {
+  try {
+    const timestamp = localStorage.getItem(LEARNING_CONTENT_CACHE_TIMESTAMP_KEY);
+    if (!timestamp) return null;
+
+    const cacheTime = parseInt(timestamp, 10);
+    const now = Date.now();
+
+    // Check if cache has expired
+    if (now - cacheTime > LEARNING_CONTENT_CACHE_TTL_MS) {
+      // Clear expired cache
+      localStorage.removeItem(LEARNING_CONTENT_CACHE_KEY);
+      localStorage.removeItem(LEARNING_CONTENT_CACHE_TIMESTAMP_KEY);
+      return null;
+    }
+
+    const cached = localStorage.getItem(LEARNING_CONTENT_CACHE_KEY);
+    if (!cached) return null;
+
+    return JSON.parse(cached) as LearningContent;
+  } catch (error) {
+    console.warn("Failed to retrieve cached learning content:", error);
+    return null;
+  }
+}
+
+function setCachedLearningContent(content: LearningContent): void {
+  try {
+    localStorage.setItem(LEARNING_CONTENT_CACHE_KEY, JSON.stringify(content));
+    localStorage.setItem(
+      LEARNING_CONTENT_CACHE_TIMESTAMP_KEY,
+      Date.now().toString()
+    );
+  } catch (error) {
+    console.warn("Failed to cache learning content:", error);
+  }
+}
+
+export function clearLearningContentCache(): void {
+  try {
+    localStorage.removeItem(LEARNING_CONTENT_CACHE_KEY);
+    localStorage.removeItem(LEARNING_CONTENT_CACHE_TIMESTAMP_KEY);
+  } catch (error) {
+    console.warn("Failed to clear learning content cache:", error);
+  }
+}
+
 export async function getLearningContentFromFirestore(): Promise<LearningContent> {
+  // Check cache first to avoid unnecessary Firestore reads on page reload
+  const cachedContent = getCachedLearningContent();
+  if (cachedContent) {
+    return cachedContent;
+  }
+
+  // If not in cache, check if a fetch is already in progress
   if (!pendingLearningContentRead) {
     pendingLearningContentRead = fetchLearningContentFromFirestore();
   }
@@ -552,7 +689,12 @@ async function fetchLearningContentFromFirestore(): Promise<LearningContent> {
     vocabulary
   );
 
-  return { lessonDetails, vocabulary };
+  const content = { lessonDetails, vocabulary };
+  
+  // Cache the fetched content to reduce future Firestore reads
+  setCachedLearningContent(content);
+
+  return content;
 }
 
 export async function getQuizzesFromFirestore(

@@ -4,21 +4,31 @@ import { seedConversationQuiz } from "./seedQuizHelper.js";
 const lesson = pastLessons[93];
 const wordsById = new Map(lesson.words.map((word) => [word.id, word]));
 const questionBlanks = [
-  null,
-  "Un aller-retour",
-  "partir samedi matin",
-  "Combien de temps dure le voyage",
-  "le train de neuf heures",
+  "Ça va",
+  "Super",
+  "C'est très occupé",
+  "Oui, absolument",
+  "Bonne idée",
+  "Salut",
+  "Super",
+  "Oui, absolument",
+  "C'est très occupé",
+  "Bonne idée",
 ];
 const answerBlanks = [
-  "un aller simple ou un aller-retour",
-  "quelle date souhaitez-vous voyager",
-  "un train à neuf heures",
-  "quatre heures",
-  "une place près de la fenêtre",
+  "Ça va bien",
+  "Toi aussi",
+  "Je comprends",
+  "On prend un café",
+  "Demain à 15h",
+  "Toi aussi",
+  "Je comprends",
+  "Demain à 15h",
+  "On prend un café",
+  "Ça va bien",
 ];
 
-const pairs = lesson.conversationPairs.slice(0, 5).map((pair, index) => {
+const pairs = lesson.conversationPairs.map((pair, index) => {
   const questionWord = wordsById.get(pair.questionVocabularyId);
   const answerWord = wordsById.get(pair.answerVocabularyId);
   if (!questionWord || !answerWord) {
@@ -52,9 +62,9 @@ const pairs = lesson.conversationPairs.slice(0, 5).map((pair, index) => {
 
 seedConversationQuiz({
   quizId: "quiz-93",
-  title: "Quiz 93: Buying a Train Ticket",
-  description: "Complete a French conversation at the train station.",
-  expectedPairCount: 5,
+  title: "Quiz 93: Meeting a Friend",
+  description: "Complete a French conversation with a friend.",
+  expectedPairCount: 10,
   conversation: { pairs },
 }).catch((error) => {
   console.error("Failed to seed Quiz 93:", error);
