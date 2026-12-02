@@ -233,7 +233,7 @@ function QuizConversationSession({
         setCurrentTurnIndex((index) => index + 1);
         setDraftAnswer("");
         setOutcome(null);
-      }, 0);
+      }, 2000);
 
       return () => {
         window.clearTimeout(timer);
@@ -281,14 +281,12 @@ function QuizConversationSession({
     if (outcome || !currentChallenge) return;
 
     const correct = isCorrectAnswer(currentTurn, currentChallenge.blank, answer);
-    stopQuizPrompt();
     setIsOutcomeSpeechComplete(false);
     playQuizAnswerSound(correct, () => {
       speakQuizTexts(
         [getCompletedLine(currentChallenge.blank, currentChallenge.blank.answer)],
         "fr-FR",
-        () => setIsOutcomeSpeechComplete(true),
-        false
+        () => setIsOutcomeSpeechComplete(true)
       );
     });
     setOutcome({

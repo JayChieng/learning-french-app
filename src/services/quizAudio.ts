@@ -39,8 +39,7 @@ export function speakQuizText(text: string, lang = "fr-FR") {
 export function speakQuizTexts(
 	texts: string[],
 	lang = "fr-FR",
-	onComplete?: () => void,
-	cancelCurrentSpeech = true
+	onComplete?: () => void
 ) {
 	if (typeof window === "undefined" || !("speechSynthesis" in window)) {
 		onComplete?.();
@@ -61,9 +60,7 @@ export function speakQuizTexts(
 		return;
 	}
 
-	if (cancelCurrentSpeech) {
-		stopQuizPrompt();
-	}
+	stopQuizPrompt();
 	phrases.forEach((phrase, index) => {
 		const utterance = new SpeechSynthesisUtterance(phrase);
 		utterance.lang = lang;
