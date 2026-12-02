@@ -6,6 +6,14 @@ Admins can manage member profiles and learning content at `/dashboard/admin`. Co
 
 On the current Firebase Spark plan, admins can block a member's access to the app. The app checks this status at sign-in and while the member is signed in, then signs them out when access is blocked. This does not disable the Firebase Authentication account itself.
 
+Lessons, learning content, and quizzes are cached in the browser for 24 hours to reduce Firestore reads on reload. Saving or deleting content in the admin panel invalidates the relevant caches in that browser; other browsers may take up to 24 hours to see updates. Clearing browser storage also forces a fresh read. If browser storage is blocked or full, caching lasts only until the page is reloaded and a warning is logged. Account access checks and user progress still use Firestore.
+
+Run the cache and mocked Firestore read-count tests with Node.js 22:
+
+```sh
+node --experimental-strip-types --experimental-vm-modules --test scripts\tests\contentCache.test.mjs scripts\tests\firestoreReads.test.mjs
+```
+
 To disable the Firebase Authentication account itself, upgrade the project to Firebase Blaze, then deploy the included callable function and Firestore rules:
 
 ```sh

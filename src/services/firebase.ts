@@ -23,6 +23,7 @@ import {
   deleteField,
   getDoc,
   getDocs,
+  getCountFromServer,
   getFirestore,
   onSnapshot,
   serverTimestamp,
@@ -50,6 +51,7 @@ import type {
   VocabularyWord,
 } from "../types/app";
 import type { QuizTopic } from "../types/app";
+import { createContentCache } from "./contentCache";
 
 const firebaseConfig: FirebaseOptions = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY ?? "AIzaSyCCDK7Zog2HDrKvyKaZN_iddEV_H6IYzP4",
@@ -308,19 +310,19 @@ export async function ensureUserProfile(user: {
 
 export async function getAdminDashboardStats() {
   const [lessonsSnapshot, lessonDetailsSnapshot, vocabularySnapshot, quizzesSnapshot, usersSnapshot] = await Promise.all([
-    getDocs(collection(firestore, "lessons")),
-    getDocs(collection(firestore, "lessonDetails")),
-    getDocs(collection(firestore, "vocabulary")),
-    getDocs(collection(firestore, "quizzes")),
-    getDocs(collection(firestore, "users")),
+    getCountFromServer(collection(firestore, "lessons")),
+    getCountFromServer(collection(firestore, "lessonDetails")),
+    getCountFromServer(collection(firestore, "vocabulary")),
+    getCountFromServer(collection(firestore, "quizzes")),
+    getCountFromServer(collection(firestore, "users")),
   ]);
 
   return {
-    lessons: lessonsSnapshot.size,
-    lessonDetails: lessonDetailsSnapshot.size,
-    vocabulary: vocabularySnapshot.size,
-    quizzes: quizzesSnapshot.size,
-    users: usersSnapshot.size,
+    lessons: lessonsSnapshot.data().count,
+    lessonDetails: lessonDetailsSnapshot.data().count,
+    vocabulary: vocabularySnapshot.data().count,
+    quizzes: quizzesSnapshot.data().count,
+    users: usersSnapshot.data().count,
   };
 }
 
@@ -372,6 +374,7 @@ export async function saveAdminContentDocument(
   }
 
   await setDoc(documentRef, data);
+  clearContentCacheForCollection(collectionName);
 }
 
 export async function deleteAdminContentDocument(
@@ -379,6 +382,7 @@ export async function deleteAdminContentDocument(
   id: string
 ) {
   await deleteDoc(doc(firestore, collectionName, id));
+  clearContentCacheForCollection(collectionName);
 }
 
 export async function setAdminAccountAppAccess(uid: string, blocked: boolean) {
@@ -435,89 +439,30 @@ function getMessageTime(value: unknown) {
   return 0;
 }
 
-// Cache for lessons data
-const LESSONS_CACHE_KEY = "app_lessons_cache";
-const LESSONS_CACHE_TIMESTAMP_KEY = "app_lessons_cache_timestamp";
-const LESSONS_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
-
-function getCachedLessonDocuments(): Array<{
+type LessonDocument = {
   id: string;
   title: string;
   category: string;
   level: string;
   content: string;
   order?: number;
-}> | null {
-  try {
-    const timestamp = localStorage.getItem(LESSONS_CACHE_TIMESTAMP_KEY);
-    if (!timestamp) return null;
+};
 
-    const cacheTime = parseInt(timestamp, 10);
-    const now = Date.now();
-
-    // Check if cache has expired
-    if (now - cacheTime > LESSONS_CACHE_TTL_MS) {
-      // Clear expired cache
-      localStorage.removeItem(LESSONS_CACHE_KEY);
-      localStorage.removeItem(LESSONS_CACHE_TIMESTAMP_KEY);
-      return null;
-    }
-
-    const cached = localStorage.getItem(LESSONS_CACHE_KEY);
-    if (!cached) return null;
-
-    return JSON.parse(cached) as Array<{
-      id: string;
-      title: string;
-      category: string;
-      level: string;
-      content: string;
-      order?: number;
-    }>;
-  } catch (error) {
-    console.warn("Failed to retrieve cached lessons:", error);
-    return null;
-  }
-}
-
-function setCachedLessons(
-  lessons: Array<{
-    id: string;
-    title: string;
-    category: string;
-    level: string;
-    content: string;
-    order?: number;
-  }>
-): void {
-  try {
-    localStorage.setItem(LESSONS_CACHE_KEY, JSON.stringify(lessons));
-    localStorage.setItem(LESSONS_CACHE_TIMESTAMP_KEY, Date.now().toString());
-  } catch (error) {
-    console.warn("Failed to cache lessons:", error);
-  }
-}
-
-export function clearLessonsCache(): void {
-  try {
-    localStorage.removeItem(LESSONS_CACHE_KEY);
-    localStorage.removeItem(LESSONS_CACHE_TIMESTAMP_KEY);
-  } catch (error) {
-    console.warn("Failed to clear lessons cache:", error);
-  }
-}
+const CONTENT_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+const lessonsCache = createContentCache<LessonDocument[]>(
+  "app_lessons_cache",
+  "app_lessons_cache_timestamp",
+  CONTENT_CACHE_TTL_MS,
+  (value): value is LessonDocument[] => Array.isArray(value)
+);
 
 export async function getLessonsFromFirestore(
   completedLessonIds: string[] = [],
   userRole: UserRole = "user"
 ): Promise<Lesson[]> {
-  // Try to get cached lessons first
-  let lessonDocuments = getCachedLessonDocuments();
-
-  // If not cached, fetch from Firestore
-  if (!lessonDocuments) {
+  const lessonDocuments = await lessonsCache.get(async () => {
     const snapshot = await getDocs(collection(firestore, "lessons"));
-    lessonDocuments = snapshot.docs.map((docSnapshot, index) => {
+    return snapshot.docs.map((docSnapshot, index) => {
       const data = docSnapshot.data() as {
         title: string;
         category: string;
@@ -535,10 +480,7 @@ export async function getLessonsFromFirestore(
         order: data.order ?? index + 1,
       };
     });
-
-    // Cache the fetched lessons
-    setCachedLessons(lessonDocuments);
-  }
+  });
 
   return buildLessons(lessonDocuments, completedLessonIds, userRole);
 }
@@ -548,80 +490,35 @@ type LearningContent = {
   vocabulary: VocabularyWord[];
 };
 
-let pendingLearningContentRead: Promise<LearningContent> | undefined;
+const learningContentCache = createContentCache<LearningContent>(
+  "app_learning_content",
+  "app_learning_content_timestamp",
+  CONTENT_CACHE_TTL_MS,
+  (value): value is LearningContent =>
+    typeof value === "object" && value !== null &&
+    "lessonDetails" in value && Array.isArray(value.lessonDetails) &&
+    "vocabulary" in value && Array.isArray(value.vocabulary)
+);
 
-// Cache learning content in localStorage to reduce Firestore reads
-const LEARNING_CONTENT_CACHE_KEY = "app_learning_content";
-const LEARNING_CONTENT_CACHE_TIMESTAMP_KEY = "app_learning_content_timestamp";
-const LEARNING_CONTENT_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+const quizzesCache = createContentCache<QuizTopic[]>(
+  "app_quizzes_cache",
+  "app_quizzes_cache_timestamp",
+  CONTENT_CACHE_TTL_MS,
+  (value): value is QuizTopic[] => Array.isArray(value)
+);
 
-function getCachedLearningContent(): LearningContent | null {
-  try {
-    const timestamp = localStorage.getItem(LEARNING_CONTENT_CACHE_TIMESTAMP_KEY);
-    if (!timestamp) return null;
-
-    const cacheTime = parseInt(timestamp, 10);
-    const now = Date.now();
-
-    // Check if cache has expired
-    if (now - cacheTime > LEARNING_CONTENT_CACHE_TTL_MS) {
-      // Clear expired cache
-      localStorage.removeItem(LEARNING_CONTENT_CACHE_KEY);
-      localStorage.removeItem(LEARNING_CONTENT_CACHE_TIMESTAMP_KEY);
-      return null;
-    }
-
-    const cached = localStorage.getItem(LEARNING_CONTENT_CACHE_KEY);
-    if (!cached) return null;
-
-    return JSON.parse(cached) as LearningContent;
-  } catch (error) {
-    console.warn("Failed to retrieve cached learning content:", error);
-    return null;
+function clearContentCacheForCollection(collectionName: AdminContentCollection) {
+  if (collectionName === "lessons") lessonsCache.clear();
+  if (collectionName === "lessonDetails" || collectionName === "vocabulary") {
+    learningContentCache.clear();
   }
-}
-
-function setCachedLearningContent(content: LearningContent): void {
-  try {
-    localStorage.setItem(LEARNING_CONTENT_CACHE_KEY, JSON.stringify(content));
-    localStorage.setItem(
-      LEARNING_CONTENT_CACHE_TIMESTAMP_KEY,
-      Date.now().toString()
-    );
-  } catch (error) {
-    console.warn("Failed to cache learning content:", error);
-  }
-}
-
-export function clearLearningContentCache(): void {
-  try {
-    localStorage.removeItem(LEARNING_CONTENT_CACHE_KEY);
-    localStorage.removeItem(LEARNING_CONTENT_CACHE_TIMESTAMP_KEY);
-  } catch (error) {
-    console.warn("Failed to clear learning content cache:", error);
+  if (collectionName === "quizzes" || collectionName === "vocabulary") {
+    quizzesCache.clear();
   }
 }
 
 export async function getLearningContentFromFirestore(): Promise<LearningContent> {
-  // Check cache first to avoid unnecessary Firestore reads on page reload
-  const cachedContent = getCachedLearningContent();
-  if (cachedContent) {
-    return cachedContent;
-  }
-
-  // If not in cache, check if a fetch is already in progress
-  if (!pendingLearningContentRead) {
-    pendingLearningContentRead = fetchLearningContentFromFirestore();
-  }
-
-  const pendingRead = pendingLearningContentRead;
-  try {
-    return await pendingRead;
-  } finally {
-    if (pendingLearningContentRead === pendingRead) {
-      pendingLearningContentRead = undefined;
-    }
-  }
+  return learningContentCache.get(fetchLearningContentFromFirestore);
 }
 
 export async function getLessonDetailsFromFirestore(): Promise<LessonDetail[]> {
@@ -689,27 +586,17 @@ async function fetchLearningContentFromFirestore(): Promise<LearningContent> {
     vocabulary
   );
 
-  const content = { lessonDetails, vocabulary };
-  
-  // Cache the fetched content to reduce future Firestore reads
-  setCachedLearningContent(content);
-
-  return content;
+  return { lessonDetails, vocabulary };
 }
 
-export async function getQuizzesFromFirestore(
-  knownVocabulary?: Pick<VocabularyWord, "french" | "english">[]
-): Promise<QuizTopic[]> {
+export async function getQuizzesFromFirestore(): Promise<QuizTopic[]> {
+  return quizzesCache.get(fetchQuizzesFromFirestore);
+}
+
+async function fetchQuizzesFromFirestore(): Promise<QuizTopic[]> {
   const [snapshot, vocabulary] = await Promise.all([
     getDocs(collection(firestore, "quizzes")),
-    knownVocabulary
-      ? Promise.resolve(knownVocabulary)
-      : getDocs(collection(firestore, "vocabulary")).then((vocabularySnapshot) =>
-          vocabularySnapshot.docs.map((document) => {
-            const data = document.data() as { french?: string; english?: string };
-            return { french: data.french ?? "", english: data.english ?? "" };
-          })
-        ),
+    getVocabularyFromFirestore(),
   ]);
   const normalizeTerm = (value: string) =>
     value

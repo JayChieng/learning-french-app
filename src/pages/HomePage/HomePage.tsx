@@ -49,11 +49,11 @@ function HomePage() {
 
       <section className="home-page__hero">
         <div className="home-page__copy">
-          <span className="home-page__eyebrow">Major project ready React web app</span>
-          <h1>Learn French in a simple and interactive way</h1>
+          <span className="home-page__eyebrow">A step-by-step French learning app</span>
+          <h1>Learn French online with beginner-friendly lessons</h1>
           <p>
-            This app teaches beginner French through lessons, vocabulary review,
-            quizzes, progress tracking, and curated learning resources.
+            Build your French skills with structured lessons, vocabulary
+            practice with audio, interactive quizzes, and progress tracking.
           </p>
           <div className="home-page__actions">
             <Link className="home-page__primary" to="/register">
