@@ -168,7 +168,7 @@ const QuizPage = () => {
       return;
     }
 
-    const timer = window.setTimeout(handleNext, 2000);
+    const timer = window.setTimeout(handleNext, 0);
     return () => window.clearTimeout(timer);
   }, [
     currentQuestionIndex,

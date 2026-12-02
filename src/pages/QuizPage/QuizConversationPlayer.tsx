@@ -233,7 +233,7 @@ function QuizConversationSession({
         setCurrentTurnIndex((index) => index + 1);
         setDraftAnswer("");
         setOutcome(null);
-      }, 2000);
+      }, 0);
 
       return () => {
         window.clearTimeout(timer);
