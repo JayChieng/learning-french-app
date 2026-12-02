@@ -3,3 +3,5 @@ Allow: /
 Disallow: /dashboard/
 Disallow: /login
 Disallow: /register
+
+Sitemap: https://french-learning-with-jay.vercel.app/sitemap.xml

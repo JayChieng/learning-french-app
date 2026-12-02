@@ -49,11 +49,12 @@ function HomePage() {
 
       <section className="home-page__hero">
         <div className="home-page__copy">
-          <span className="home-page__eyebrow">A step-by-step French learning app</span>
-          <h1>Learn French online with beginner-friendly lessons</h1>
+          <span className="home-page__eyebrow">Learn French for beginners · Tự học tiếng Pháp</span>
+          <h1>Learn French for Beginners – Học tiếng Pháp từ đầu</h1>
           <p>
-            Build your French skills with structured lessons, vocabulary
-            practice with audio, interactive quizzes, and progress tracking.
+            Learn French for beginners step by step with structured lessons,
+            French vocabulary with audio, grammar exercises and interactive
+            quizzes. Học tiếng Pháp từng bước và theo dõi tiến độ mỗi ngày.
           </p>
           <div className="home-page__actions">
             <Link className="home-page__primary" to="/register">
@@ -72,7 +73,7 @@ function HomePage() {
 
       <section className="home-page__features" id="features">
         <div className="home-page__features-header">
-          <h2>Core Features</h2>
+          <h2>Core Features · Tính năng học tiếng Pháp</h2>
           <p>
             The project is structured as a multi-page learning tool with clear
             purpose, strong visual design, and persistent data handling.

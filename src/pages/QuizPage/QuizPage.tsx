@@ -113,7 +113,8 @@ const QuizPage = () => {
       speakQuizTexts(
         answerSpeechSegments.map((segment) => segment.text),
         answerSpeechSegments[0]?.lang ?? "fr-FR",
-        () => setIsAnswerSpeechComplete(true)
+        () => setIsAnswerSpeechComplete(true),
+        false
       );
     });
 
@@ -168,7 +169,7 @@ const QuizPage = () => {
       return;
     }
 
-    const timer = window.setTimeout(handleNext, 2000);
+    const timer = window.setTimeout(handleNext, 0);
     return () => window.clearTimeout(timer);
   }, [
     currentQuestionIndex,
